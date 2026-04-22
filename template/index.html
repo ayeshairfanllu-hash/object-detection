@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Object Detection AI</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial;
+      background: linear-gradient(180deg, #87ceeb, #eaf7ff);
+      text-align: center;
+      color: #0b1b2b;
+    }
+
+    .container {
+      padding: 60px;
+    }
+
+    h1 {
+      color: #0a3d62;
+    }
+
+    .card {
+      background: white;
+      width: 60%;
+      margin: auto;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .desc {
+      color: #222;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      margin: 10px;
+    }
+
+    button {
+      background: #1e88e5;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1565c0;
+    }
+
+    img {
+      margin-top: 20px;
+      max-width: 100%;
+      border-radius: 10px;
+      display: none;
+      border: 2px solid #1e88e5;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>🚗 Object Detection AI</h1>
+
+  <div class="card">
+
+    <h3>YOLO Vehicle Detection Model</h3>
+
+    <p class="desc">
+      This AI detects cars, buses, trucks, and motorbikes using deep learning.
+    </p>
+
+    <input type="file">
+
+    <br><br>
+
+    <button onclick="predictImage()">Analyze Image</button>
+
+    <h3>Result</h3>
+    <img id="resultImg">
+
+  </div>
+</div>
+
+<script>
+function predictImage() {
+
+    let fileInput = document.querySelector("input[type=file]");
+    let file = fileInput.files[0];
+
+    if (!file) {
+        alert("Please select an image!");
+        return;
+    }
+
+    let formData = new FormData();
+    formData.append("file", file);
+
+    fetch("/predict", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.blob())
+    .then(data => {
+        let img = document.getElementById("resultImg");
+        img.src = URL.createObjectURL(data);
+        img.style.display = "block";
+    })
+    .catch(err => {
+        alert("Backend not working!");
+        console.log(err);
+    });
+}
+</script>
+
+</body>
+</html>
